@@ -1,0 +1,27 @@
+[project]
+name = "resumeinsight"
+version = "1.0.0"
+description = "Resume-vs-JD fit analysis: deterministic scoring + evidence-backed LLM advice"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "langgraph",
+    "pydantic>=2",
+    "pypdf",
+    "httpx",
+    "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests_pipeline", "tests_backend"]
+# The machine's default temp root (%TEMP%/pytest-of-*) is ACL-locked, so tmp_path
+# fixtures live under the repo instead.
+addopts = "--basetemp=.pytest_tmp"
+markers = [
+    "live: hits the real local model server (qwen2.5:14b / bge-m3)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,26 @@
+# runtime artifacts (never tracked)
+backend/data/
+backend/output/
+pipeline/.cache/
+
+# node
+node_modules/
+dist/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.pytest_tmp/
+*.egg-info/
+
+# editors / os
+.DS_Store
+.idea/
+.vscode/
+
+# real inputs for @live tests: personal data, never committed
+samples/*
+!samples/README.md
+.walkthrough/
